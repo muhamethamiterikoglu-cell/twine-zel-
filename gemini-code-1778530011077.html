@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Öykü'ye Özel ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            touch-action: manipulation;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffdae9; /* Arka plan pembe */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            min-height: 250px; /* Buton büyümesi için alan */
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d94;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.4);
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #f1f3f5;
+            color: #d63384;
+            position: relative;
+            z-index: 50;
+        }
+
+        #result {
+            display: none;
+        }
+
+        .final-msg {
+            color: #ff4d94;
+            font-size: 32px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quiz">
+            <h1>Merhaba Öykü Twin Kraliçem BBF'ım, Beni seviyon mu? ❤️</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">EVET</button>
+                <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">HAYIR</button>
+            </div>
+        </div>
+
+        <div id="result">
+            <div style="font-size: 80px; margin-bottom: 20px;">💖</div>
+            <div class="final-msg">YUPIII!</div>
+            <p style="color: #d63384; font-size: 20px; margin-top: 10px; font-weight: 600;">Biliyordum sevdiğini... 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        let scale = 1;
+        let attempts = 0;
+
+        function moveNo() {
+            attempts++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            // 1. Her dokunuşta EVET butonunu büyüt
+            scale += 0.5;
+            yesBtn.style.transform = `scale(${scale})`;
+
+            // 2. HAYIR butonunu 1. tıklamadan sonra kaçır
+            if (attempts >= 1) {
+                noBtn.style.position = 'fixed';
+                // Ekran sınırlarını aşmamasını sağla
+                const maxX = window.innerWidth - 150;
+                const maxY = window.innerHeight - 100;
+                
+                const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+                
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        }
+
+        function celebrate() {
+            // Quiz ekranını sil, sonuç ekranını aç
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            document.body.style.backgroundColor = '#ffb3d1';
+
+            // Konfeti patlaması (10 saniye)
+            var end = Date.now() + (10 * 1000);
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d94', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d94', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
